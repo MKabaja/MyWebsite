@@ -3,20 +3,22 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from '@/shared/lib/gsap';
 import { matchesMedia, mediaQueries } from '@/shared/lib/media-queries';
+import { getRenderQuality } from '@/shared/lib/render-quality';
 import {
 	collectShaderCells,
 	MAX_SHADER_CELLS,
 } from '@/shared/lib/shader-cells';
+import { bindFullscreenQuad } from './shader-background.program';
 import {
-	bindFullscreenQuad,
-	createProgram,
-	FULLSCREEN_QUAD_VERTEX_COUNT,
-} from './shader-background.program';
+	createShaderRenderer,
+	type ShaderRenderer,
+} from './shader-background.renderers';
 
 type ShaderSetup = {
 	canvas: HTMLCanvasElement;
 	gl: WebGLRenderingContext;
-	program: WebGLProgram;
+	renderer: ShaderRenderer;
+	isStaticQuality: boolean;
 };
 
 type PointerPosition = {
@@ -45,32 +47,42 @@ export function useShaderBackground() {
 			powerPreference: 'low-power',
 		});
 		if (!canvas || !gl) return;
-		const program = createProgram(gl);
-		if (!program) return;
-		return startShaderBackground({ canvas, gl, program });
+		const quality = getRenderQuality();
+		const renderer = createShaderRenderer(gl, quality);
+		if (!renderer) return;
+		return startShaderBackground({
+			canvas,
+			gl,
+			renderer,
+			isStaticQuality: quality === 'static',
+		});
 	}, []);
 
 	return canvasRef;
 }
 
-function startShaderBackground({ canvas, gl, program }: ShaderSetup) {
-	const buffer = bindFullscreenQuad(gl, program);
-	const uniforms = getUniformLocations(gl, program);
+function startShaderBackground({
+	canvas,
+	gl,
+	renderer,
+	isStaticQuality,
+}: ShaderSetup) {
+	const buffer = bindFullscreenQuad(gl);
 	const grain = new Float32Array(MAX_SHADER_CELLS * 4);
 	const accent = new Float32Array(MAX_SHADER_CELLS * 4);
 
 	const narrowReducedMotion = window.matchMedia(
 		mediaQueries.narrowReducedMotion,
 	);
-	function isReducedOnNarrow() {
-		return narrowReducedMotion.matches;
+	function isFrozen() {
+		return isStaticQuality || narrowReducedMotion.matches;
 	}
 
 	const target = { x: 0.5, y: 0.5 };
 	const mouse = { x: 0.5, y: 0.5 };
-	const stopPointerInput = trackPointerInput(target, isReducedOnNarrow);
+	const stopPointerInput = trackPointerInput(target, isFrozen);
 
-	const intro = { value: isReducedOnNarrow() ? 0 : INTRO_START_VALUE };
+	const intro = { value: isFrozen() ? 0 : INTRO_START_VALUE };
 	const introTween = gsap.to(intro, {
 		duration: INTRO_DURATION_IN_SECONDS,
 		value: 0,
@@ -80,7 +92,7 @@ function startShaderBackground({ canvas, gl, program }: ShaderSetup) {
 	function render(time: number) {
 		if (document.hidden) return;
 		resizeCanvas(canvas);
-		if (isReducedOnNarrow()) {
+		if (isFrozen()) {
 			mouse.x = 0.5;
 			mouse.y = 0.5;
 		} else {
@@ -89,14 +101,17 @@ function startShaderBackground({ canvas, gl, program }: ShaderSetup) {
 		}
 		collectShaderCells(canvas.getBoundingClientRect(), grain, accent);
 
-		gl.viewport(0, 0, canvas.width, canvas.height);
-		gl.uniform1f(uniforms.time, isReducedOnNarrow() ? 0 : time * TIME_SCALE);
-		gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
-		gl.uniform2f(uniforms.mouse, mouse.x, mouse.y);
-		gl.uniform1f(uniforms.intro, isReducedOnNarrow() ? 0 : intro.value);
-		gl.uniform4fv(uniforms.grain, grain);
-		gl.uniform4fv(uniforms.accent, accent);
-		gl.drawArrays(gl.TRIANGLES, 0, FULLSCREEN_QUAD_VERTEX_COUNT);
+		renderer.draw({
+			width: canvas.width,
+			height: canvas.height,
+			timeInSeconds: isFrozen() ? 0 : time * TIME_SCALE,
+			clockInSeconds: time,
+			mouseX: mouse.x,
+			mouseY: mouse.y,
+			intro: isFrozen() ? 0 : intro.value,
+			grain,
+			accent,
+		});
 	}
 	gsap.ticker.add(render);
 
@@ -105,18 +120,7 @@ function startShaderBackground({ canvas, gl, program }: ShaderSetup) {
 		introTween.kill();
 		stopPointerInput();
 		gl.deleteBuffer(buffer);
-		gl.deleteProgram(program);
-	};
-}
-
-function getUniformLocations(gl: WebGLRenderingContext, program: WebGLProgram) {
-	return {
-		time: gl.getUniformLocation(program, 'iTime'),
-		resolution: gl.getUniformLocation(program, 'iResolution'),
-		mouse: gl.getUniformLocation(program, 'iMouse'),
-		intro: gl.getUniformLocation(program, 'iIntro'),
-		grain: gl.getUniformLocation(program, 'iGrainCells'),
-		accent: gl.getUniformLocation(program, 'iAccentCells'),
+		renderer.dispose();
 	};
 }
 
@@ -127,20 +131,17 @@ function resizeCanvas(canvas: HTMLCanvasElement) {
 	if (canvas.height !== height) canvas.height = height;
 }
 
-function trackPointerInput(
-	target: PointerPosition,
-	isReducedOnNarrow: () => boolean,
-) {
+function trackPointerInput(target: PointerPosition, isFrozen: () => boolean) {
 	let isTracking = true;
 
 	function handleMouseMove(event: MouseEvent) {
-		if (isReducedOnNarrow()) return;
+		if (isFrozen()) return;
 		target.x = event.clientX / window.innerWidth;
 		target.y = event.clientY / window.innerHeight;
 	}
 
 	function handleOrientation(event: DeviceOrientationEvent) {
-		if (isReducedOnNarrow()) return;
+		if (isFrozen()) return;
 		if (event.gamma === null || event.beta === null) return;
 		target.x = gsap.utils.clamp(0, 1, 0.5 + event.gamma / 60);
 		target.y = gsap.utils.clamp(0, 1, 0.5 + (event.beta - 45) / 60);
@@ -150,11 +151,11 @@ function trackPointerInput(
 		window.DeviceOrientationEvent as DeviceOrientationEventWithPermission;
 
 	function askForOrientationPermission() {
-		if (isReducedOnNarrow()) return;
+		if (isFrozen()) return;
 		orientationEvent
 			.requestPermission?.()
 			.then((state) => {
-				if (isTracking && state === 'granted' && !isReducedOnNarrow()) {
+				if (isTracking && state === 'granted' && !isFrozen()) {
 					window.addEventListener('deviceorientation', handleOrientation);
 				}
 			})
