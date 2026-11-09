@@ -3,7 +3,12 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from '@/shared/lib/gsap';
 import { matchesMedia, mediaQueries } from '@/shared/lib/media-queries';
-import { getRenderQuality } from '@/shared/lib/render-quality';
+import {
+	getRenderQuality,
+	type RenderQuality,
+	startRenderQualityTracking,
+	subscribeRenderQuality,
+} from '@/shared/lib/render-quality';
 import {
 	collectShaderCells,
 	MAX_SHADER_CELLS,
@@ -17,8 +22,8 @@ import {
 type ShaderSetup = {
 	canvas: HTMLCanvasElement;
 	gl: WebGLRenderingContext;
-	renderer: ShaderRenderer;
-	isStaticQuality: boolean;
+	initialRenderer: ShaderRenderer;
+	initialQuality: RenderQuality;
 };
 
 type PointerPosition = {
@@ -47,15 +52,23 @@ export function useShaderBackground() {
 			powerPreference: 'low-power',
 		});
 		if (!canvas || !gl) return;
-		const quality = getRenderQuality();
-		const renderer = createShaderRenderer(gl, quality);
-		if (!renderer) return;
-		return startShaderBackground({
+		const stopTracking = startRenderQualityTracking(gl);
+		const initialQuality = getRenderQuality();
+		const initialRenderer = createShaderRenderer(gl, initialQuality);
+		if (!initialRenderer) {
+			stopTracking();
+			return;
+		}
+		const stopBackground = startShaderBackground({
 			canvas,
 			gl,
-			renderer,
-			isStaticQuality: quality === 'static',
+			initialRenderer,
+			initialQuality,
 		});
+		return () => {
+			stopTracking();
+			stopBackground();
+		};
 	}, []);
 
 	return canvasRef;
@@ -64,10 +77,12 @@ export function useShaderBackground() {
 function startShaderBackground({
 	canvas,
 	gl,
-	renderer,
-	isStaticQuality,
+	initialRenderer,
+	initialQuality,
 }: ShaderSetup) {
 	const buffer = bindFullscreenQuad(gl);
+	let renderer = initialRenderer;
+	let isStaticQuality = initialQuality === 'static';
 	const grain = new Float32Array(MAX_SHADER_CELLS * 4);
 	const accent = new Float32Array(MAX_SHADER_CELLS * 4);
 
@@ -115,7 +130,16 @@ function startShaderBackground({
 	}
 	gsap.ticker.add(render);
 
+	const stopQualityUpdates = subscribeRenderQuality((quality) => {
+		const nextRenderer = createShaderRenderer(gl, quality);
+		if (!nextRenderer) return;
+		renderer.dispose();
+		renderer = nextRenderer;
+		isStaticQuality = quality === 'static';
+	});
+
 	return () => {
+		stopQualityUpdates();
 		gsap.ticker.remove(render);
 		introTween.kill();
 		stopPointerInput();
