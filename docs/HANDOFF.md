@@ -45,7 +45,7 @@ Ostatnia aktualizacja: 2026-11-01 · branch `nextjs-rewrite`
 
 ## Do zrobienia / pomysły
 
-- Poziomy jakości shadera dla słabego sprzętu i łącza (pełny, lżejszy, statyczny) — do decyzji Mateusza.
+- Sprawdzić poziomy jakości shadera (`full`, `lite`, `static`) na starym Dellu; wymuszenie przez `?quality=`.
 - Wysokość strony na desktopie zmienia się podczas poszerzania siatki (6275 → 6207 px przy 1600 px), możliwy skok scrolla.
 - Netlify: ustawić `NEXT_PUBLIC_SITE_URL`.
 - Prawdziwe osiągnięcia (`home.hire.achievements`) — obecne są tymczasowe.
