@@ -32,8 +32,8 @@ export const drivebookProject: Project = {
 		{
 			type: 'paragraph',
 			text: {
-				pl: 'Przebudowałem prostą aplikację do rezerwacji sal w system wynajmu aut, żeby zmierzyć się z problemami, które pojawiają się w prawdziwych produktach. Domena jest celowo mała, dzięki czemu widać rzeczy, w których najłatwiej o błąd: daty i strefy czasowe, dokładne ceny, współbieżne rezerwacje i bezpieczną sesję w SPA.',
-				en: 'I rebuilt a simple room booking app into a car rental system to work on the problems real products have. The domain is deliberately small, which puts the focus on what is easiest to get wrong: dates and time zones, exact prices, concurrent bookings and a secure session in an SPA.',
+				pl: 'Przebudowałem prostą aplikację do rezerwacji sal w system wynajmu aut. Domena jest mała, ale ma wszystko, w czym najłatwiej o błąd: daty i strefy czasowe, dokładne ceny, współbieżne rezerwacje i bezpieczną sesję w SPA.',
+				en: 'I rebuilt a simple room booking app into a car rental system. The domain is small, but it has everything that is easiest to get wrong: dates and time zones, exact prices, concurrent bookings and a secure session in an SPA.',
 			},
 		},
 		{

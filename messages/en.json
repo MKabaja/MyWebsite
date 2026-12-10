@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Mateusz Kabaja — Web Developer",
-    "description": "Portfolio of Mateusz Kabaja — web developer. Web projects, JavaScript, React, PHP, design and 3D.",
-    "aboutTitle": "About — Mateusz Kabaja",
-    "contactTitle": "Contact — Mateusz Kabaja",
-    "exploreTitle": "Projects — Mateusz Kabaja",
-    "notFoundTitle": "Page not found — Mateusz Kabaja"
+    "title": "Mateusz Kabaja | Web Developer",
+    "description": "Mateusz Kabaja, a developer from Wieliczka, Poland. Web apps, integrations and tools for businesses. React, Next.js, PHP and Laravel.",
+    "aboutTitle": "About | Mateusz Kabaja",
+    "contactTitle": "Contact | Mateusz Kabaja",
+    "exploreTitle": "Projects | Mateusz Kabaja",
+    "notFoundTitle": "Page not found | Mateusz Kabaja"
   },
   "nav": {
     "about": "About",
@@ -17,55 +17,56 @@
   "person": {
     "name": "Mateusz Kabaja",
     "jobTitle": "Web Developer",
-    "status": "Open to new projects",
+    "status": "Taking on new projects",
     "homeLink": "Home page"
   },
   "social": {
-    "github": "My GitHub",
-    "linkedin": "Find me on LinkedIn",
-    "facebook": "Find me on Facebook"
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook"
   },
   "home": {
     "hero": {
-      "status": "Open to work & projects",
+      "status": "Currently: web apps and integrations",
       "intro": "< intro >",
-      "headline": "Web developer blending code with design to build modern websites 🔥",
+      "headline": "I build web apps and tools for businesses 🔥",
       "shaderNote": "rendered with a shader",
       "photoAlt": "Mateusz Kabaja",
       "scrollHint": "scroll",
-      "terminalLabel": "Ubuntu terminal — Linux is my daily driver"
+      "terminalLabel": "Ubuntu terminal, I work in Linux every day"
     },
     "about": {
       "spotlightNote": "what I build with",
       "spotlightTitle": "React",
-      "spotlightText": "Components, hooks and state — my everyday toolkit.",
+      "spotlightText": "Components, hooks and state. Most of my front-end work is built on them.",
       "heading": "Code, design and a bit of 3D 🔥",
       "note": "about me",
-      "text": "For almost two years I've been growing as a front-end developer and moving steadily towards full-stack — React on the front, PHP and Laravel on the back. My favourite moment is when an idea from my notebook comes alive in the browser: with animations, a responsive layout and polished details."
+      "text": "I spent over 10 years in manufacturing, and since September I’ve been a developer at an online store. Outside work I build my own apps and take on client projects. On the front end it’s usually React and Next.js, on the back end PHP and Laravel. I’m also moving towards AI and building agents."
     },
     "hire": {
-      "headingStart": "Open to work — looking for a role as a",
-      "headingRoles": "Web developer",
-      "headingEnd": "👀",
+      "headingStart": "I build apps and tools, and before that I spent over 10 years in",
+      "headingRoles": "manufacturing",
+      "headingEnd": "",
       "stackHeading": "Core stack",
-      "skillsHeading": "Skills",
+      "skillsHeading": "What I do",
       "skills": [
-        "Responsive, accessible interfaces",
-        "Animation — GSAP, CSS, WebGL",
-        "API and Firebase integrations",
-        "PHP / Laravel backend",
-        "Working with REST APIs",
-        "SQL databases (PostgreSQL, MySQL)",
-        "WAPRO Mag (ERP)",
-        "UI design in Figma",
-        "3D design in Spline",
-        "Git and teamwork"
+        "PHP and Laravel back ends, REST APIs",
+        "React, Next.js and TypeScript front ends",
+        "API integrations, including BaseLinker",
+        "Databases: MySQL, SQL Server",
+        "Deployment: Docker, nginx, GitHub Actions, my own server",
+        "Business systems: Comarch MES, WAPRO Mag",
+        "PrestaShop: store upgrade and theme",
+        "Animation: GSAP, CSS, WebGL",
+        "UI design in Figma, 3D in Spline",
+        "Responsive, accessible interfaces"
       ],
-      "achievementsHeading": "Achievements",
+      "achievementsHeading": "Recent work",
       "achievements": [
-        "DriveBook — a car rental system, Laravel API + React, deployed",
-        "ShiftFlow — work schedules, API in production, frontend in progress",
-        "Linker — an e-commerce tool in Next.js, built at work"
+        "Linker: a label scanner on a phone cut return processing time by about 40%",
+        "AI tools for ordering: PDF invoices become ready-to-enter lists for WAPRO Mag, and an agent runs the daily check of out-of-stock orders",
+        "DriveBook: a car rental booking system, Laravel API and React, deployed",
+        "ShiftFlow: work schedules, API in production, front end in progress"
       ],
       "cta": "Get in touch"
     },
@@ -83,59 +84,59 @@
       "label": "project",
       "marquee": "console.log",
       "heading": "Projects",
-      "text": "Apps and websites I've worked on — with a description, code and a live demo.",
+      "text": "Things I’ve built, each with a write-up, code and a demo.",
       "details": "Details"
     },
     "contact": {
       "heading": "Let's talk",
       "note": "drop me a line",
-      "text": "Looking for a developer to join your team, or have an idea for a website? Write to me — I'll reply as soon as I can.",
+      "text": "Got a project, an integration to build or a place on your team? Write to me and I’ll get back to you.",
       "copyright": "© {year} Mateusz Kabaja"
     },
     "story": {
       "note": "who I am",
       "heading": "From welding to code",
       "paragraphs": [
-        "From 2016 I worked in manufacturing as a TIG welder and CNC operator, and over time I informally took on the role of the plant’s IT person as well. In December 2024 I started learning JavaScript, PHP and Laravel in my spare time, and my first app was a to-do list in vanilla JavaScript.",
-        "Since September 2026 I have been working as a developer in e-commerce, improving an online store and building tools for the team. In my spare time I build my own apps, from the database to deployment on my own server.",
-        "I am most interested in what is easy to break: business rules, dates, concurrency and session security."
+        "For over 10 years I worked in manufacturing, first as a welder and from 2016 as a TIG welder and CNC operator. Over time I also became the plant’s unofficial IT person: I administered Comarch MES and helped out in the office and on the shop floor whenever something stopped working.",
+        "In December 2024 I started learning to code after hours. Since September 2026 I’ve been working as a developer at an online store, moving it to a new version of its platform and writing tools for the team.",
+        "Outside work I build my own apps and take on client projects, from the database to deployment on a server. On the shop floor, when there was a job nobody wanted, my supervisor brought it to me. That stuck: I’m happiest taking on things I haven’t done before and that are a real challenge."
       ],
       "timelineHeading": "Timeline",
       "timeline": [
         {
-          "period": "09/2026 – present",
-          "title": "First job as a developer",
-          "text": "E-commerce: migrating a store to a new platform version, integrations and the internal Linker tool."
-        },
-        {
-          "period": "11/2026",
-          "title": "DriveBook",
-          "text": "A finished car rental booking system: Laravel API and React SPA, deployed on my own server."
-        },
-        {
-          "period": "12/2025 – present",
-          "title": "ShiftFlow",
-          "text": "My first big project: work schedules, an API in production and automated deployments."
-        },
-        {
-          "period": "05/2025",
-          "title": "PowerTask",
-          "text": "My first app: a task planner in vanilla JavaScript and Firebase."
-        },
-        {
-          "period": "12/2024",
-          "title": "Started learning to code",
-          "text": "In my spare time, alongside a job in manufacturing: JavaScript, PHP and Laravel."
+          "period": "2014",
+          "title": "Fitter, then TIG welder and CNC operator",
+          "text": "Assembling electrical equipment and welding, then from 2016 production and on-site service for clients, working with technical documentation and leading a small team."
         },
         {
           "period": "c. 2019",
           "title": "Informal promotion: plant IT person",
-          "text": "Alongside machine work, helping the office and shop floor with computers, printers and software, plus admin tasks in Comarch MES."
+          "text": "Alongside machine work I helped the office and shop floor with computers, printers, software and Comarch MES administration."
         },
         {
-          "period": "2016 – 08/2026",
-          "title": "TIG welder and CNC operator",
-          "text": "Manufacturing and on-site service, working with technical documentation, second-shift foreman duties."
+          "period": "11/2025",
+          "title": "ShiftFlow: back end",
+          "text": "A REST API for work schedules in Laravel, with tests and automated deployments."
+        },
+        {
+          "period": "06/2026",
+          "title": "DriveBook and the ShiftFlow front end",
+          "text": "A car rental booking system in Laravel and React, deployed on my own server, plus the ShiftFlow front end in React and TypeScript."
+        },
+        {
+          "period": "09/2026",
+          "title": "Developer at an online store",
+          "text": "Moving the store to a new version of its platform and building tools for the team."
+        },
+        {
+          "period": "12/2026",
+          "title": "Linker in production",
+          "text": "A tool I’ve been building since October: the returns module with a label scanner is live in the store."
+        },
+        {
+          "period": "present",
+          "title": "What’s next",
+          "text": "Developer work, my own projects and client work after hours, growing ShiftFlow and Linker, learning AI and building agents."
         }
       ]
     }
@@ -152,14 +153,14 @@
       "messagePlaceholder": "message",
       "submit": "Send!",
       "sending": "Sending…",
-      "success": "Thank you! Your message has been sent ✅",
-      "failure": "Oops… sending failed. Please try again."
+      "success": "Thanks, your message has been sent.",
+      "failure": "Sending failed. Please try again."
     },
     "errors": {
-      "empty": "This field is required!",
-      "tooShort": "Value is too short!",
-      "illegalChar": "Illegal characters!",
-      "invalidEmail": "Invalid format!",
+      "empty": "This field is required.",
+      "tooShort": "Too short.",
+      "illegalChar": "Characters not allowed.",
+      "invalidEmail": "Invalid email.",
       "messageTooShort": "Min. 20 characters."
     },
     "email": "Email",
@@ -175,7 +176,7 @@
     "copyright": "Copyright © {year} Mateusz Kabaja. All rights reserved.",
     "caseStudy": "case study",
     "media": "Recording of the {title} app",
-    "ctaText": "Got a similar project in mind? I'd love to hear about it.",
+    "ctaText": "Have a similar project? Get in touch.",
     "period": "Period",
     "stackGroups": {
       "frontend": "Frontend",
@@ -183,7 +184,7 @@
       "quality": "Quality",
       "infrastructure": "Infrastructure"
     },
-    "problemsHeading": "Problems it solves",
+    "problemsHeading": "Problems I solved",
     "problem": "Problem",
     "solution": "Solution",
     "stagesHeading": "Current state",
@@ -208,8 +209,8 @@
   },
   "notFound": {
     "title": "You got lost;",
-    "text": "Looks like you've followed a broken link.",
-    "hint": "Head back home and try again.",
+    "text": "This link doesn’t exist.",
+    "hint": "Head back to the home page.",
     "back": "Back"
   }
 }

@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Mateusz Kabaja — Web Developer",
-    "description": "Portfolio Mateusza Kabaji — web developer. Projekty webowe, JavaScript, React, PHP, design i 3D.",
-    "aboutTitle": "O mnie — Mateusz Kabaja",
-    "contactTitle": "Kontakt — Mateusz Kabaja",
-    "exploreTitle": "Projekty — Mateusz Kabaja",
-    "notFoundTitle": "Nie znaleziono strony — Mateusz Kabaja"
+    "title": "Mateusz Kabaja | Web Developer",
+    "description": "Mateusz Kabaja, programista z Wieliczki. Aplikacje webowe, integracje i narzędzia dla firm. React, Next.js, PHP i Laravel.",
+    "aboutTitle": "O mnie | Mateusz Kabaja",
+    "contactTitle": "Kontakt | Mateusz Kabaja",
+    "exploreTitle": "Projekty | Mateusz Kabaja",
+    "notFoundTitle": "Nie ma takiej strony | Mateusz Kabaja"
   },
   "nav": {
     "about": "O mnie",
@@ -17,55 +17,56 @@
   "person": {
     "name": "Mateusz Kabaja",
     "jobTitle": "Web Developer",
-    "status": "Otwarty na nowe projekty",
+    "status": "Przyjmuję zlecenia",
     "homeLink": "Strona główna"
   },
   "social": {
-    "github": "Mój GitHub",
-    "linkedin": "Znajdź mnie na LinkedIn",
-    "facebook": "Znajdź mnie na Facebooku"
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook"
   },
   "home": {
     "hero": {
-      "status": "Otwarty na pracę i zlecenia",
+      "status": "Obecnie: aplikacje webowe i integracje",
       "intro": "< intro >",
-      "headline": "Web developer, który łączy kod z designem, tworząc nowoczesne strony 🔥",
+      "headline": "Buduję aplikacje webowe i narzędzia dla firm 🔥",
       "shaderNote": "renderowane shaderem",
       "photoAlt": "Mateusz Kabaja",
       "scrollHint": "przewiń",
-      "terminalLabel": "Terminal Ubuntu — na co dzień pracuję w Linuksie"
+      "terminalLabel": "Terminal Ubuntu, na co dzień pracuję w Linuksie"
     },
     "about": {
       "spotlightNote": "na czym buduję",
       "spotlightTitle": "React",
-      "spotlightText": "Komponenty, hooki i stan — mój codzienny warsztat.",
+      "spotlightText": "Komponenty, hooki i stan. Na tym buduję większość frontu.",
       "heading": "Kod, design i odrobina 3D 🔥",
       "note": "o mnie",
-      "text": "Od prawie dwóch lat rozwijam się w front-endzie i coraz mocniej idę w stronę full-stacku — React na froncie, PHP i Laravel na backendzie. Najbardziej lubię moment, gdy pomysł z notatnika zaczyna żyć w przeglądarce: z animacjami, responsywnym układem i dopracowanym detalem."
+      "text": "Ponad 10 lat pracowałem na produkcji, a od września jestem programistą w sklepie internetowym. Po godzinach rozwijam własne aplikacje i biorę zlecenia. Na froncie najczęściej React i Next.js, na backendzie PHP i Laravel. Po pracy idę też w stronę AI i budowania agentów."
     },
     "hire": {
-      "headingStart": "Otwarty na zatrudnienie — szukam pracy jako",
-      "headingRoles": "Web developer",
-      "headingEnd": "👀",
+      "headingStart": "Piszę aplikacje i narzędzia, a wcześniej ponad 10 lat spędziłem na",
+      "headingRoles": "produkcji",
+      "headingEnd": "",
       "stackHeading": "Główny stack",
-      "skillsHeading": "Umiejętności",
+      "skillsHeading": "Co robię",
       "skills": [
-        "Responsywne i dostępne interfejsy",
-        "Animacje — GSAP, CSS, WebGL",
-        "Integracje z API i Firebase",
-        "Backend w PHP / Laravel",
-        "Praca z REST API",
-        "Bazy danych SQL (PostgreSQL, MySQL)",
-        "WAPRO Mag (ERP)",
-        "Projektowanie UI w Figmie",
-        "Grafika 3D w Spline",
-        "Git i praca w zespole"
+        "Backend w PHP i Laravelu, REST API",
+        "Frontend w React, Next.js i TypeScripcie",
+        "Integracje przez API, m.in. BaseLinker",
+        "Bazy danych: MySQL, SQL Server",
+        "Wdrożenia: Docker, nginx, GitHub Actions, własny serwer",
+        "Systemy firmowe: Comarch MES, WAPRO Mag",
+        "PrestaShop: aktualizacja sklepu i motyw",
+        "Animacje: GSAP, CSS, WebGL",
+        "Projekty UI w Figmie, 3D w Spline",
+        "Responsywne i dostępne interfejsy"
       ],
-      "achievementsHeading": "Osiągnięcia",
+      "achievementsHeading": "Ostatnie realizacje",
       "achievements": [
-        "DriveBook — system rezerwacji aut, Laravel API + React, wdrożony",
-        "ShiftFlow — grafiki pracy, API na produkcji, frontend w toku",
-        "Linker — narzędzie dla e-commerce w Next.js, używane w pracy"
+        "Linker: skaner etykiet na telefonie skrócił przyjmowanie zwrotów o około 40%",
+        "Narzędzia z AI do zamówień: faktury PDF zamieniają się w zestawienia do WAPRO Mag, a agent prowadzi codzienne sprawdzanie braków towaru",
+        "DriveBook: system rezerwacji aut, Laravel API i React, wdrożony",
+        "ShiftFlow: grafiki pracy, API na produkcji, frontend w toku"
       ],
       "cta": "Napisz do mnie"
     },
@@ -83,59 +84,59 @@
       "label": "projekt",
       "marquee": "console.log",
       "heading": "Projekty",
-      "text": "Aplikacje i strony, nad którymi pracowałem — z opisem, kodem i wersją demo.",
+      "text": "Rzeczy, które zbudowałem. Przy każdej opis, kod i demo.",
       "details": "Szczegóły"
     },
     "contact": {
       "heading": "Porozmawiajmy",
       "note": "napisz do mnie",
-      "text": "Szukasz developera do zespołu albo masz pomysł na stronę? Napisz — odpowiem najszybciej, jak to możliwe.",
+      "text": "Masz projekt, integrację do zrobienia albo miejsce w zespole? Napisz, odpiszę.",
       "copyright": "© {year} Mateusz Kabaja"
     },
     "story": {
       "note": "kim jestem",
       "heading": "Od spawania do kodu",
       "paragraphs": [
-        "Od 2016 roku pracowałem na produkcji jako spawacz TIG i operator CNC, a z czasem nieformalnie przejąłem też rolę informatyka zakładowego. W grudniu 2024 zacząłem po godzinach uczyć się JavaScriptu, PHP i Laravela, a moją pierwszą aplikacją była lista zadań w czystym JavaScripcie.",
-        "Od września 2026 pracuję jako programista w e-commerce: rozwijam sklep internetowy i buduję narzędzia dla zespołu. Po godzinach tworzę własne aplikacje, od bazy danych po wdrożenie na własnym serwerze.",
-        "Najbardziej interesuje mnie to, co łatwo zepsuć: reguły biznesowe, daty, współbieżność i bezpieczeństwo sesji."
+        "Przez ponad 10 lat pracowałem na produkcji, najpierw jako spawacz, a od 2016 roku jako spawacz TIG i operator CNC. Z czasem zostałem też nieformalnym informatykiem zakładu: administrowałem Comarch MES i pomagałem w biurze i na hali, gdy coś nie działało.",
+        "W grudniu 2024 zacząłem po godzinach uczyć się programowania. Od września 2026 pracuję jako programista w sklepie internetowym: przenoszę sklep na nową wersję platformy i piszę narzędzia dla zespołu.",
+        "Po godzinach rozwijam własne aplikacje i biorę zlecenia, od bazy danych po wdrożenie na serwerze. Na hali, gdy było zadanie, którego nikt nie chciał wziąć, przełożony przychodził z nim do mnie. Tak zostało: najchętniej biorę rzeczy, których jeszcze nie robiłem i które są swego rodzaju wyzwaniem."
       ],
       "timelineHeading": "Oś czasu",
       "timeline": [
         {
-          "period": "09/2026 – obecnie",
-          "title": "Pierwsza praca jako programista",
-          "text": "E-commerce: migracja sklepu na nową wersję platformy, integracje i wewnętrzne narzędzie Linker."
-        },
-        {
-          "period": "11/2026",
-          "title": "DriveBook",
-          "text": "Ukończony system rezerwacji aut: Laravel API i React SPA, wdrożony na własnym serwerze."
-        },
-        {
-          "period": "12/2025 – obecnie",
-          "title": "ShiftFlow",
-          "text": "Pierwszy duży projekt: grafiki pracy, API na produkcji i automatyczne wdrożenia."
-        },
-        {
-          "period": "05/2025",
-          "title": "PowerTask",
-          "text": "Pierwsza aplikacja: planer zadań w czystym JavaScripcie i Firebase."
-        },
-        {
-          "period": "12/2024",
-          "title": "Początek nauki programowania",
-          "text": "Po godzinach, obok pracy na produkcji: JavaScript, PHP i Laravel."
+          "period": "2014",
+          "title": "Monter, potem spawacz TIG i operator CNC",
+          "text": "Montaż urządzeń elektrycznych i spawanie, a od 2016 produkcja i serwis u klientów, praca z dokumentacją techniczną i prowadzenie małego zespołu ludzi."
         },
         {
           "period": "ok. 2019",
           "title": "Nieformalny awans: informatyk zakładowy",
-          "text": "Obok pracy przy maszynach pomoc biuru i hali: komputery, drukarki, oprogramowanie oraz zadania administracyjne w Comarch MES."
+          "text": "Obok pracy przy maszynach pomagałem w biurze i na hali: komputery, drukarki, oprogramowanie i administracja Comarch MES."
         },
         {
-          "period": "2016 – 08/2026",
-          "title": "Spawacz TIG i operator CNC",
-          "text": "Produkcja i serwis u klientów, praca z dokumentacją techniczną, funkcja brygadzisty na drugiej zmianie."
+          "period": "11/2025",
+          "title": "ShiftFlow: backend",
+          "text": "REST API do grafików pracy w Laravelu, testy i automatyczne wdrożenia."
+        },
+        {
+          "period": "06/2026",
+          "title": "DriveBook i frontend ShiftFlow",
+          "text": "System rezerwacji aut w Laravelu i Reakcie, wdrożony na własnym serwerze, oraz frontend ShiftFlow w React i TypeScripcie."
+        },
+        {
+          "period": "09/2026",
+          "title": "Programista w sklepie internetowym",
+          "text": "Sklep internetowy: migracja na nową wersję platformy i narzędzia dla zespołu."
+        },
+        {
+          "period": "12/2026",
+          "title": "Linker na produkcji",
+          "text": "Narzędzie, które piszę od października: moduł zwrotów ze skanerem etykiet działa w sklepie."
+        },
+        {
+          "period": "obecnie",
+          "title": "Dalej",
+          "text": "Praca programisty, własne projekty i zlecenia po godzinach, rozwój ShiftFlow i Linkera, nauka AI i budowania agentów."
         }
       ]
     }
@@ -152,14 +153,14 @@
       "messagePlaceholder": "wiadomość",
       "submit": "Wyślij!",
       "sending": "Wysyłanie…",
-      "success": "Dziękuję! Wiadomość została wysłana ✅",
-      "failure": "Ups… nie udało się wysłać. Spróbuj ponownie."
+      "success": "Dzięki, wiadomość wysłana.",
+      "failure": "Nie udało się wysłać. Spróbuj jeszcze raz."
     },
     "errors": {
-      "empty": "Pole jest wymagane!",
-      "tooShort": "Wartość jest za krótka!",
-      "illegalChar": "Niedozwolone symbole!",
-      "invalidEmail": "Zły format!",
+      "empty": "To pole jest wymagane.",
+      "tooShort": "Za krótko.",
+      "illegalChar": "Niedozwolone znaki.",
+      "invalidEmail": "Niepoprawny e-mail.",
       "messageTooShort": "Min. 20 znaków."
     },
     "email": "E-mail",
@@ -175,7 +176,7 @@
     "copyright": "Copyright © {year} Mateusz Kabaja. Wszelkie prawa zastrzeżone.",
     "caseStudy": "studium przypadku",
     "media": "Nagranie z aplikacji {title}",
-    "ctaText": "Masz podobny projekt? Chętnie o nim porozmawiam.",
+    "ctaText": "Masz podobny projekt? Napisz.",
     "period": "Okres",
     "stackGroups": {
       "frontend": "Frontend",
@@ -183,7 +184,7 @@
       "quality": "Jakość",
       "infrastructure": "Infrastruktura"
     },
-    "problemsHeading": "Problemy, które rozwiązuję",
+    "problemsHeading": "Problemy, które rozwiązałem",
     "problem": "Problem",
     "solution": "Rozwiązanie",
     "stagesHeading": "Aktualny stan",
@@ -208,8 +209,8 @@
   },
   "notFound": {
     "title": "Zabłądziłeś;",
-    "text": "Wygląda na to, że trafiłeś na nieistniejący link.",
-    "hint": "Wróć na stronę główną i spróbuj jeszcze raz.",
+    "text": "Tego linku nie ma.",
+    "hint": "Wróć na stronę główną.",
     "back": "Wróć"
   }
 }
