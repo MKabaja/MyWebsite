@@ -68,8 +68,10 @@ Podstrony:
 | Co | Gdzie | Wskazówka |
 |---|---|---|
 | Kolory, fonty | `styles/theme.css` | blok `@theme`, np. `--color-accent` |
-| Kolory tła WebGL | `features/site-shell/components/shader-background/shader-background.program.ts` | obiekt `palette` |
-| Ziarno / miękkość pasów tła | `features/site-shell/components/shader-background/shader-background.program.ts` | `GRAIN_STRENGTH`, `BAND_EDGE` |
+| Kolory tła WebGL | `features/site-shell/components/shader-background/shader-background.shaders.ts` | obiekt `palette` |
+| Ziarno / miękkość pasów tła | `features/site-shell/components/shader-background/shader-background.shaders.ts` | `GRAIN_STRENGTH`, `BAND_EDGE` |
+| Progi wykrywania słabego sprzętu | `shared/lib/render-quality.ts` | `SLOW_FRAME_MILLISECONDS`; wymuszenie: `?quality=full\|lite\|static` |
+| Odświeżanie tła w `lite` / `static` | `features/site-shell/components/shader-background/shader-background.renderers.ts` | `liteBakeSettings`, `staticBakeSettings` |
 | Gradient pod terminalem | `features/home/model/home.constants.ts` | |
 | Komendy w terminalu | `features/home/components/hero-terminal/hero-terminal.constants.ts` | `TERMINAL_SESSION`, tempo: `TYPE_DELAY_MILLISECONDS` |
 | Wygląd kart karuzeli | `features/projects/components/portfolio-card/portfolio-card.module.css` | |

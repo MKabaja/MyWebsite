@@ -3,6 +3,7 @@
 import { useLocale } from 'next-intl';
 import { type ReactNode, useEffect } from 'react';
 import { usePathname } from '@/i18n/navigation';
+import { useRenderQuality } from '@/shared/hooks/use-render-quality';
 import {
 	gsap,
 	isDesktop,
@@ -22,6 +23,7 @@ type SmoothScrollProps = {
 export function SmoothScroll({ children }: SmoothScrollProps) {
 	const pathname = usePathname();
 	const locale = useLocale();
+	const renderQuality = useRenderQuality();
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: smoother i efekty tworzymy od nowa przy zmianie trasy i języka
 	useEffect(() => {
@@ -74,6 +76,12 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
 		);
 		return () => media.revert();
 	}, [pathname, locale]);
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: po zmianie trasy na stronie są nowe wideo do zatrzymania
+	useEffect(() => {
+		if (renderQuality !== 'static') return;
+		return holdVideosStill();
+	}, [renderQuality, pathname, locale]);
 
 	return (
 		<div id="smooth-wrapper">

@@ -10,8 +10,8 @@ export const powertaskProject: Project = {
 	},
 	status: 'early',
 	statusNote: {
-		pl: 'Zostawiam go jako punkt startowy',
-		en: 'Kept here as my starting point',
+		pl: 'Mój punkt startowy',
+		en: 'Where it all started',
 	},
 	role: { pl: 'Projekt i implementacja', en: 'Design & development' },
 	period: { pl: '2025', en: '2025' },

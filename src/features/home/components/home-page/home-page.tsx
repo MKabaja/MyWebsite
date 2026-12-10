@@ -21,8 +21,8 @@ export function HomePage() {
 				<HeroSection />
 				<AboutSection />
 			</div>
-			<HireSection />
 			<PortfolioSection />
+			<HireSection />
 			<ProjectsSection />
 			<StorySection />
 			<ContactSection />

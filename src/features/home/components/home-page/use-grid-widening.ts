@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { gsap, isDesktop } from '@/shared/lib/gsap';
 import { matchesMedia, mediaQueries } from '@/shared/lib/media-queries';
+import { getRenderQuality } from '@/shared/lib/render-quality';
 
 const DESKTOP_START_WIDTH_PIXELS = 1280;
 const TOUCH_TABLET_GUTTER_PIXELS = 32;
@@ -25,6 +26,7 @@ function widenGridOnScroll() {
 		return;
 	if (!hasSmoothScroll && matchesMedia(mediaQueries.reducedMotion)) return;
 	const state = { progress: 0 };
+	const frames = gsap.utils.toArray<HTMLElement>('.grid-frame');
 
 	function getStartWidthInPixels() {
 		return hasSmoothScroll
@@ -32,13 +34,28 @@ function widenGridOnScroll() {
 			: window.innerWidth - TOUCH_TABLET_GUTTER_PIXELS;
 	}
 
-	function applyGridWidth() {
+	function getCurrentWidth() {
 		const width =
 			getStartWidthInPixels() +
 			(window.innerWidth - getStartWidthInPixels()) * state.progress;
-		root.style.setProperty('--grid-w', `${width}px`);
+		return `${width}px`;
 	}
 
+	function writeRootWidth() {
+		root.style.setProperty('--grid-w', getCurrentWidth());
+	}
+
+	function applyGridWidth() {
+		if (getRenderQuality() === 'full') {
+			writeRootWidth();
+			return;
+		}
+		const width = getCurrentWidth();
+		for (const frame of frames) frame.style.width = width;
+		setShaderWidthOnCanvas(width);
+	}
+
+	writeRootWidth();
 	applyGridWidth();
 	gsap.to(state, {
 		progress: 1,
@@ -55,6 +72,8 @@ function widenGridOnScroll() {
 	return () => {
 		window.removeEventListener('resize', applyGridWidth);
 		root.style.removeProperty('--grid-w');
+		for (const frame of frames) frame.style.removeProperty('width');
+		setShaderWidthOnCanvas(null);
 	};
 }
 
@@ -64,11 +83,20 @@ function scaleFrameOnScroll() {
 	if (!frame) return;
 	const state = { scale: MOBILE_START_SCALE };
 
+	function getCurrentShaderWidth() {
+		return `${window.innerWidth * state.scale}px`;
+	}
+
+	function writeRootShaderWidth() {
+		root.style.setProperty('--shader-w', getCurrentShaderWidth());
+	}
+
 	function applyShaderWidth() {
-		root.style.setProperty(
-			'--shader-w',
-			`${window.innerWidth * state.scale}px`,
-		);
+		if (getRenderQuality() === 'full') {
+			writeRootShaderWidth();
+			return;
+		}
+		setShaderWidthOnCanvas(getCurrentShaderWidth());
 	}
 
 	const timeline = gsap.timeline({
@@ -95,10 +123,16 @@ function scaleFrameOnScroll() {
 			{ scale: 1, onUpdate: applyShaderWidth },
 			0,
 		);
+	writeRootShaderWidth();
 	applyShaderWidth();
 	window.addEventListener('resize', applyShaderWidth);
 	return () => {
 		window.removeEventListener('resize', applyShaderWidth);
 		root.style.removeProperty('--shader-w');
+		setShaderWidthOnCanvas(null);
 	};
+}
+
+function setShaderWidthOnCanvas(width: string | null) {
+	document.querySelector('canvas')?.style.setProperty('--shader-w', width);
 }

@@ -5,66 +5,46 @@ export const linkerProject: Project = {
 	title: 'Linker',
 	type: { pl: 'Narzędzie wewnętrzne', en: 'Internal tool' },
 	lead: {
-		pl: 'Narzędzie dla sklepu internetowego: porównuje zamówienia, które utknęły przez brak towaru, z ofertą hurtowni, a wkrótce usprawni też przyjmowanie zwrotów.',
-		en: 'A tool for an online store: it matches orders stuck on missing stock against a wholesaler’s offer, and will soon speed up handling returns too.',
+		pl: 'Narzędzie dla sklepu internetowego: obsługa zwrotów ze skanerem etykiet na telefonie i podgląd oferty hurtowni.',
+		en: 'A tool for an online store: handling returns with a label scanner on a phone, plus a view of the wholesaler’s offer.',
 	},
 	status: 'in-progress',
 	statusNote: {
-		pl: 'Rozwijam go w pracy',
-		en: 'Built as part of my job',
+		pl: 'Działa w sklepie, rozwijam go w pracy',
+		en: 'Live in the store, I keep building it at work',
 	},
 	role: { pl: 'Projekt i implementacja', en: 'Design & development' },
 	period: { pl: '10/2026 – obecnie', en: '10/2026 – present' },
-	stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zod'],
+	stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
 	media: {
-		kind: 'image',
+		kind: 'video',
+		mp4: '/video/linker.mp4',
 		cover: '/images/projects/linker.jpg',
-		widthInPixels: 1908,
-		heightInPixels: 937,
-		alt: {
-			pl: 'Widok produktów w Linkerze: tabela ze zdjęciem, kodem EAN i nazwą, z zamazanymi cenami i stanami',
-			en: 'The Linker products view: a table with a photo, EAN code and name, with prices and stock blurred',
-		},
 	},
 	links: {
-		live: 'https://linkerdev.netlify.app/products',
+		live: 'https://linker-demo.duckdns.org/login',
 		repositories: [{ url: 'https://github.com/MKabaja/linker' }],
 	},
 	content: [
 		{
 			type: 'paragraph',
 			text: {
-				pl: 'W sklepie z kosmetykami część zamówień zatrzymuje się, bo brakuje towaru, a panel nie mówi, której pozycji. Dziś ktoś sprawdza to ręcznie, szuka produktu w hurtowni i składa zamówienie. Linker ma zebrać takie zamówienia z BaseLinkera, porównać je po EAN z ofertą hurtowni i oddać gotową listę do zamówienia.',
-				en: 'At a cosmetics store some orders get stuck on missing stock, and the panel does not say which item is missing. Today someone checks this by hand, looks for the product at a wholesaler and places an order. Linker is meant to collect those orders from BaseLinker, match them by EAN against the wholesaler’s offer and hand over a ready order list.',
-			},
-		},
-		{
-			type: 'heading',
-			text: { pl: 'Co działa dzisiaj', en: 'What works today' },
-		},
-		{
-			type: 'paragraph',
-			text: {
-				pl: 'Gotowy jest widok produktów z hurtowni: wyszukiwanie po EAN i nazwie działające na serwerze, paginacja, miniatury, kopiowanie wartości jednym kliknięciem i dane odświeżane w tle. Zakładki Zamówienia i Lista zakupów to na razie puste ekrany.',
-				en: 'The wholesaler products view is ready: server-side search by EAN and name, pagination, thumbnails, one-click copying and data refreshed in the background. The Orders and Shopping list tabs are still empty screens.',
-			},
-		},
-		{
-			type: 'heading',
-			text: { pl: 'Następny moduł: zwroty', en: 'Next module: returns' },
-		},
-		{
-			type: 'paragraph',
-			text: {
-				pl: 'Do magazynu codziennie wracają paczki, a znalezienie zamówienia bywa żmudne: dane klienta na etykiecie są zagwiazdkowane, paczka ma kilka numerów, a API BaseLinkera nie szuka po numerze przesyłki.',
-				en: 'Parcels come back to the warehouse every day, and finding the order can be tedious: customer details on the label are masked, a parcel has several numbers, and the BaseLinker API cannot search by shipment number.',
+				pl: 'Linker to narzędzie, które piszę dla sklepu internetowego. Na produkcję trafił najpierw moduł zwrotów. Do magazynu codziennie wracają paczki, a znalezienie zamówienia było żmudne: dane klienta na etykiecie są zagwiazdkowane, paczka ma kilka numerów, a API BaseLinkera nie szuka po numerze przesyłki.',
+				en: 'Linker is a tool I’m building for an online store. The returns module went live first. Parcels come back to the warehouse every day, and finding the right order used to be tedious: customer details on the label are masked, a parcel has several numbers, and the BaseLinker API can’t search by shipment number.',
 			},
 		},
 		{
 			type: 'paragraph',
 			text: {
-				pl: 'Plan: pracownik skanuje etykietę telefonem, Linker sam znajduje zamówienie we własnym indeksie, a potem skanuje produkty i zapisuje zwrot z historią zmian. Gdy kod kreskowy nic nie da, tekst z etykiety odczyta OCR. BaseLinkera moduł tylko czyta, a danych osobowych przechowuje tyle, ile potrzeba do wyszukiwania.',
-				en: 'The plan: an employee scans the label with a phone, Linker finds the order in its own index, then the employee scans the products and saves the return with a change history. If a barcode gives nothing, OCR reads the label text. The module only reads from BaseLinker and stores no more personal data than search needs.',
+				pl: 'Teraz pracownik skanuje etykietę telefonem, Linker sam znajduje zamówienie, a potem zapisuje zwrócone produkty z historią zmian. Gdy kod kreskowy nic nie da, tekst z etykiety odczytuje OCR. Gdy dopasowanie jest pewne, zwrot przyjmuje się automatycznie, a gdy nie, Linker pokazuje kandydatów do sprawdzenia. Przyjęcie zwrotu zajmuje teraz około 40% mniej czasu.',
+				en: 'Now an employee scans the label with a phone, Linker finds the order on its own and then saves the returned products with a change history. If the barcode gives nothing, OCR reads the label text. When the match is certain, the return is accepted automatically; when it isn’t, Linker shows candidates to check. Accepting a return now takes about 40% less time.',
+			},
+		},
+		{
+			type: 'paragraph',
+			text: {
+				pl: 'Drugi moduł to podgląd produktów z hurtowni: wyszukiwanie po EAN i nazwie, dane odświeżane w tle. Następny krok to zamówienia, które utknęły przez brak towaru, porównane z ofertą hurtowni.',
+				en: 'The second module is a view of the wholesaler’s products: search by EAN and name, with data refreshed in the background. Next up are orders stuck on missing stock, matched against the wholesaler’s offer.',
 			},
 		},
 	],
@@ -78,73 +58,107 @@ export const linkerProject: Project = {
 					'TypeScript',
 					'Tailwind CSS',
 					'shadcn/ui',
+					'base-ui',
 					'TanStack Table',
+					'Motion',
 				],
 			},
 			{
 				name: 'backend',
 				technologies: [
-					'Server Components',
+					'PostgreSQL',
+					'Drizzle ORM',
 					'Zod',
-					'papaparse',
 					'BaseLinker API',
+					'Python OCR (RapidOCR)',
 				],
 			},
-			{ name: 'quality', technologies: ['Biome'] },
-			{ name: 'infrastructure', technologies: ['Netlify'] },
+			{ name: 'quality', technologies: ['Vitest', 'Biome'] },
+			{
+				name: 'infrastructure',
+				technologies: ['Docker', 'GitHub Actions', 'pm2', 'Caddy'],
+			},
 		],
 		problems: [
 			{
 				title: {
-					pl: 'Wyszukiwarka traciła fokus',
-					en: 'The search box lost focus',
+					pl: 'Na etykiecie zwrotu nie ma numeru zamówienia',
+					en: 'The return label has no order number',
 				},
 				problem: {
-					pl: 'Każda zmiana parametrów w URL przemontowywała stronę razem z polem wyszukiwania.',
-					en: 'Every URL parameter change remounted the page together with the search box.',
+					pl: 'Ręczne szukanie w BaseLinkerze po numerze paczki, nazwisku albo telefonie. Paczka ma kilka numerów, a API nie szuka po numerze przesyłki.',
+					en: 'Searching BaseLinker by hand by parcel number, surname or phone. A parcel has several numbers, and the API can’t search by shipment number.',
 				},
 				solution: {
-					pl: 'Pole przeniesione do layoutu, debounce 300 ms, nawigacja w startTransition i synchronizacja z URL rozdzielona na dwa stany.',
-					en: 'The field moved to the layout, with a 300 ms debounce, navigation in startTransition and URL sync split into two states.',
+					pl: 'Linker trzyma własny indeks zamówień, odświeżany co 2 minuty. Z etykiety wyciąga ślady (numery paczek, numer zwrotu Allegro, telefony, kody pocztowe, nazwiska) i dopasowuje zamówienie.',
+					en: 'Linker keeps its own order index, refreshed every 2 minutes. It pulls clues from the label (parcel numbers, the Allegro return number, phone numbers, postcodes, surnames) and matches the order.',
 				},
 			},
 			{
-				title: { pl: 'Migające ładowanie', en: 'Flickering loading states' },
+				title: { pl: 'Pewność dopasowania', en: 'Match confidence' },
 				problem: {
-					pl: 'Skeleton przy każdym wyszukiwaniu był męczący podczas codziennej pracy.',
-					en: 'A skeleton on every search was tiring in daily use.',
+					pl: 'Automatyczne przyjęcie zwrotu nie może pomylić zamówień, a słaby ślad, jak sam kod pocztowy, niczego nie przesądza.',
+					en: 'Accepting a return automatically must never mix up orders, and a weak clue, like a postcode alone, proves nothing.',
 				},
 				solution: {
-					pl: 'Skeleton pojawia się tylko przy pierwszym wejściu, a przy kolejnych wyszukiwaniach stare wyniki są lekko przyciemnione do czasu nowych.',
-					en: 'The skeleton only appears on first entry, and on later searches the old results are slightly dimmed until the new ones arrive.',
-				},
-			},
-			{
-				title: {
-					pl: 'Świeże dane bez czekania',
-					en: 'Fresh data without waiting',
-				},
-				problem: {
-					pl: 'Cennik hurtowni to duży plik CSV, a pobieranie go przy każdym wejściu spowalniałoby pracę.',
-					en: 'The wholesaler’s price list is a large CSV file, and downloading it on every visit would slow work down.',
-				},
-				solution: {
-					pl: 'Pamięć serwera: do minuty dane z cache, do pięciu minut od razu stare i nowe w tle, a jednoczesne zapytania korzystają z jednego pobierania.',
-					en: 'A server cache: up to a minute straight from memory, up to five minutes stale first with fresh data in the background, and concurrent requests share one download.',
+					pl: 'Punktacja w bitach: każdy ślad waży tyle, jak rzadki jest w indeksie. Automatyczne przyjęcie wymaga śladu identyfikującego i wyraźnej przewagi. W pozostałych przypadkach pracownik widzi kandydatów z procentem dopasowania i listą produktów.',
+					en: 'Scoring in bits: each clue weighs as much as it is rare in the index. Automatic acceptance needs an identifying clue and a clear lead. Otherwise the employee sees candidates with a match percentage and their product lists.',
 				},
 			},
 			{
 				title: {
-					pl: 'Kod, który nie rozjedzie się z czasem',
-					en: 'Code that will not drift over time',
+					pl: 'Odczyt etykiet z telefonu',
+					en: 'Reading labels with a phone',
 				},
 				problem: {
-					pl: 'Narzędzie ma rosnąć o kolejne moduły, a struktura musi to wytrzymać.',
-					en: 'The tool will keep gaining modules, and its structure has to cope with that.',
+					pl: 'Etykiety InPost, DPD, DHL, Orlen Paczka i Allegro One wyglądają różnie, a kod kreskowy nie zawsze się czyta.',
+					en: 'InPost, DPD, DHL, Orlen Paczka and Allegro One labels all look different, and the barcode doesn’t always scan.',
 				},
 				solution: {
-					pl: 'Struktura feature-first z warstwami źródła, mapery, repozytoria i serwisy, a kierunek zależności pilnuje Biome.',
-					en: 'A feature-first structure with source, mapper, repository and service layers, with the dependency direction enforced by Biome.',
+					pl: 'Kody czyta przeglądarka w osobnym wątku, a tekst z etykiety lokalna usługa OCR, z tesseract.js jako zapasem. Kamera w telefonie wymaga HTTPS, więc aplikacja ma własny certyfikat w sieci lokalnej.',
+					en: 'The browser reads barcodes in a separate thread, and a local OCR service reads the label text, with tesseract.js as a fallback. The phone camera needs HTTPS, so the app has its own certificate on the local network.',
+				},
+			},
+			{
+				title: {
+					pl: 'Limity API BaseLinkera',
+					en: 'BaseLinker API limits',
+				},
+				problem: {
+					pl: 'Synchronizacja zamówień nie może blokować pracy ani przekraczać limitu zapytań.',
+					en: 'Syncing orders can’t block anyone’s work or exceed the request limit.',
+				},
+				solution: {
+					pl: 'Kolejka zapytań z przerwami między wywołaniami i synchronizacja w tle.',
+					en: 'A request queue with pauses between calls, and syncing in the background.',
+				},
+			},
+			{
+				title: {
+					pl: 'Wdrożenie bez uprawnień roota',
+					en: 'Deploying without root access',
+				},
+				problem: {
+					pl: 'Serwer miał starą bibliotekę systemową, na której natywny kompilator Next.js nie startuje, a roota nie było.',
+					en: 'The server had an old system library that the native Next.js compiler won’t start on, and there was no root access.',
+				},
+				solution: {
+					pl: 'Node, PostgreSQL i OCR działają z katalogu domowego, build idzie przez wariant WASM, a pm2 i Caddy dbają o restart i certyfikat HTTPS.',
+					en: 'Node, PostgreSQL and OCR run from the home directory, the build uses the WASM variant, and pm2 and Caddy take care of restarts and the HTTPS certificate.',
+				},
+			},
+			{
+				title: {
+					pl: 'Demo bez danych klientów',
+					en: 'A demo without customer data',
+				},
+				problem: {
+					pl: 'Prawdziwych zamówień nie można pokazać publicznie.',
+					en: 'Real orders can’t be shown publicly.',
+				},
+				solution: {
+					pl: 'Osobna wersja demo z atrapą API BaseLinkera, wygenerowanymi zwrotami i fałszywymi etykietami do zeskanowania z ekranu.',
+					en: 'A separate demo with a mock BaseLinker API, generated returns and fake labels you can scan straight off the screen.',
 				},
 			},
 		],
@@ -153,8 +167,8 @@ export const linkerProject: Project = {
 				state: 'done',
 				title: { pl: 'Szkielet aplikacji', en: 'App skeleton' },
 				description: {
-					pl: 'Layout, nawigacja i zwijany sidebar.',
-					en: 'Layout, navigation and a collapsible sidebar.',
+					pl: 'Layout, nawigacja, logowanie i role.',
+					en: 'Layout, navigation, sign-in and roles.',
 				},
 			},
 			{
@@ -166,11 +180,11 @@ export const linkerProject: Project = {
 				},
 			},
 			{
-				state: 'current',
+				state: 'done',
 				title: { pl: 'Moduł zwrotów', en: 'Returns module' },
 				description: {
-					pl: 'Plan i rozpoznanie API gotowe, teraz czas na kod.',
-					en: 'The plan and API research are done, the code comes next.',
+					pl: 'Skaner na telefonie, OCR, lista z wyszukiwaniem, historia zmian. Na produkcji od grudnia.',
+					en: 'Phone scanner, OCR, a searchable list and change history. In production since December.',
 				},
 			},
 			{
